@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tìm Trọ Nhanh — Thuê phòng trọ, căn hộ mini, nhà nguyên căn</title>
+  <meta name="description" content="Website tìm và thuê phòng trọ/căn hộ mini nhanh chóng. Lọc theo giá, diện tích, tiện ích; xem ảnh và gọi chủ trọ chỉ với một chạm." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SVG sprite icons -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.3-9.5-8.7C1.5 9 3.7 6 7 6c2 0 3.1 1.2 5 3 1.9-1.8 3-3 5-3 3.3 0 5.5 3 4.5 6.3C19.5 16.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5v9.5H3Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 9h2M11 9h2M15 9h2M7 13h2M11 13h2M15 13h2" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M4 5c0-1.1.9-2 2-2h2l2 5-2 1c1.2 2.4 3.1 4.3 5.5 5.5l1-2 5 2v2c0 1.1-.9 2-2 2h-1C9.4 19 5 14.6 5 9V8c0-1.1-.9-2-1-3Z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a18 18 0 0 1 20 0M5 12a12 12 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.5 7 19.5 17M19.5 7 4.5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bath" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="6" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 10V6a2 2 0 0 1 4 0v1" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M8 3v10M12 3v10M16 3v10M6 13h12v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3Z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  </svg>
+
+  <header>
+    <div class="container header-row">
+      <div class="brand" aria-label="Tìm Trọ Nhanh">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-name">TÌM TRỌ NHANH</div>
+      </div>
+      <div class="search" role="search">
+        <svg width="18" height="18"><use href="#i-search"></use></svg>
+        <input id="q" placeholder="Tìm: địa chỉ, tiện ích, từ khoá…" autocomplete="off" />
+      </div>
+      <button id="openFilter" class="btn" aria-haspopup="dialog"><svg width="18" height="18"><use href="#i-filter"></use></svg> Lọc</button>
+      <a class="btn primary" href="tel:0329335212"><svg width="18" height="18"><use href="#i-phone"></use></svg> Gọi: <strong>0329335212</strong></a>
+    </div>
+    <div class="container search-mobile">
+      <div class="input">
+        <svg width="18" height="18"><use href="#i-search"></use></svg>
+        <input id="q-m" placeholder="Tìm: địa chỉ, tiện ích, từ khoá…" autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <section class="container hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="hero-title" style="margin:0 0 6px;font-size:clamp(22px,3.5vw,34px);font-weight:900;letter-spacing:.2px">Thuê phòng trọ, căn hộ mini, nhà nguyên căn — nhanh & dễ</h1>
+        <p style="margin:6px 0;color:var(--muted)">Lọc theo giá, diện tích, tiện ích; xem hình chi tiết và gọi chủ trọ chỉ với một chạm.</p>
+      </div>
+      <div class="box-muted">
+        <div style="font-weight:700">Bản đồ (sắp ra mắt)</div>
+        <div style="margin-top:4px">Hiển thị vị trí phòng theo khu vực bạn chọn.</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding:16px 0 24px">
+    <div class="toolbar">
+      <div>Đang hiển thị <span id="count" style="font-weight:700">0</span> tin phù hợp</div>
+      <div class="hide" id="sortWrap">
+        <label for="sort" class="sr-only">Sắp xếp</label>
+        <select id="sort" class="select">
+          <option>mới nhất</option>
+          <option>giá tăng dần</option>
+          <option>giá giảm dần</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+
+    <div id="empty" class="hide" style="margin-top:16px;border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;color:var(--muted)">Không có kết quả phù hợp. Thử đổi bộ lọc khác nhé.</div>
+
+    <div style="display:flex;justify-content:center;margin-top:16px">
+      <button id="loadMore" class="btn solid">Tải thêm</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div>© <span id="year"></span> Tìm Trọ Nhanh. All rights reserved.</div>
+        <div>Hỗ trợ: <a class="btn link" href="tel:0329335212">Gọi <strong>0329335212</strong></a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Filter Drawer -->
+  <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div id="filter-title" style="font-weight:800">Bộ lọc</div>
+        <button id="closeFilter" class="btn" aria-label="Đóng"><svg width="18" height="18"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="drawer-body">
+        <div class="row">
+          <label for="q2" style="font-weight:600;font-size:14px">Từ khoá / địa chỉ</label>
+          <input id="q2" class="input" placeholder="Ví dụ: Q.10, ban công, gần BK" />
+
+          <div style="font-weight:600;font-size:14px">Loại hình</div>
+          <div class="chips" id="typeChips"></div>
+        </div>
+
+        <div class="row">
+          <div style="font-weight:600;font-size:14px">Khoảng giá (triệu/tháng)</div>
+          <div class="field">
+            <input id="pMin" type="number" class="input" min="0" max="50" value="0" style="width:120px"/> 
+            <span>–</span>
+            <input id="pMax" type="number" class="input" min="0" max="50" value="20" style="width:120px"/>
+          </div>
+          <div style="font-weight:600;font-size:14px">Diện tích tối thiểu</div>
+          <div class="field">
+            <input id="areaMin" type="range" class="range" min="0" max="80" value="0" />
+            <span id="areaMinVal" style="width:72px;text-align:right">0 m²</span>
+          </div>
+        </div>
+
+        <div class="row span-2">
+          <div style="font-weight:600;font-size:14px">Tiện ích</div>
+          <div class="chips" id="amenityChips"></div>
+        </div>
+
+        <div class="row span-2 drawer-actions">
+          <div class="field">
+            <label for="sort2" style="font-size:14px">Sắp xếp:</label>
+            <select id="sort2" class="select">
+              <option>mới nhất</option>
+              <option>giá tăng dần</option>
+              <option>giá giảm dần</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button id="reset" class="btn">Xoá lọc</button>
+            <button id="apply" class="btn brand" style="color:#fff">Áp dụng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-grid">
+        <div class="modal-figure"><img id="mImg" alt="Ảnh phòng" loading="lazy" /></div>
+        <div class="modal-body">
+          <div style="position:relative">
+            <button id="closeModal" class="close" aria-label="Đóng"><svg width="18" height="18"><use href="#i-x"></use></svg></button>
+          </div>
+          <h3 id="modal-title" style="margin:0 0 6px;font-size:20px;font-weight:800"></h3>
+          <div class="badges" style="margin:8px 0">
+            <span class="pill"><svg width="16" height="16"><use href="#i-pin"></use></svg><span id="mAddr"></span></span>
+            <span class="pill"><svg width="16" height="16"><use href="#i-ruler"></use></svg><span id="mArea"></span></span>
+            <span class="pill"><svg width="16" height="16"><use href="#i-home"></use></svg><span id="mType"></span></span>
+          </div>
+          <div style="font-size:22px;font-weight:900;color:var(--brand)" id="mPrice"></div>
+          <p id="mDesc" style="color:var(--text);line-height:1.6;font-size:14px;margin:10px 0 4px"></p>
+          <div>
+            <div style="font-weight:700;margin:8px 0 6px">Tiện ích</div>
+            <div class="badges" id="mAmen"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <a class="btn primary" href="tel:0329335212"><svg width="18" height="18"><use href="#i-phone"></use></svg> Gọi ngay <strong>0329335212</strong></a>
+            <button class="btn" id="closeModal2">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+
+</body>
+</html>
