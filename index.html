@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tìm Trọ Nhanh — Trang chủ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="js/app.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Update counters and show seed button if empty
+      const count = App.getRooms().length;
+      document.getElementById('count').textContent = count;
+      const seedBtn = document.getElementById('seed');
+      if (count === 0) seedBtn.style.display = 'inline-flex';
+      seedBtn.addEventListener('click', () => {
+        App.seedDemoData();
+        location.reload();
+      });
+    });
+  </script>
+</head>
+<body>
+  <header class="sitebar">
+    <div class="container">
+      <div class="row">
+        <strong>Tìm Trọ Nhanh</strong>
+      </div>
+      <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="search.html">Tìm phòng</a>
+        <a href="post.html">Đăng tin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 style="text-align: center;">Website thuê & đăng thuê phòng trọ uy tín cho sinh viên và chủ trọ</h1>
+      <p style="text-align: center;">Tin tức mới nhất về nhà đất và bất động sản trong 24 giờ qua</p>
+    </section>
+
+    <div class="note">
+      <div class="row">
+        <button id="seed" class="btn secondary" style="display:none">Tạo dữ liệu mẫu</button>
+        <span class="small">Hiện có <span id="count" class="bold">0</span> phòng trọ đang đăng tin cho thuê.</span>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid">
+  <!-- 1. Luật Nhà ở 2023 -->
+  <div class="card">
+    <img src="assets/luat-nha-o.webp" alt="Luật Nhà ở 2023" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Luật Nhà ở 2023 – hiệu lực 01/01/2025</h3>
+      <p class="muted">Quy định về sở hữu, phát triển và giao dịch nhà ở; lưu ý cho thuê nhà ở.</p>
+      <a class="btn secondary" href="https://vanban.chinhphu.vn/?classid=1&docid=209627&pageid=27160&typegroupid=3" target="_blank" rel="noopener">Đọc văn bản</a>
+    </div>
+  </div>
+
+  <!-- 2. Luật Kinh doanh BĐS 2023 -->
+  <div class="card">
+    <img src="assets/luat-bds.webp" alt="Luật Kinh doanh BĐS 2023" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Luật Kinh doanh BĐS 2023 – áp dụng 2025</h3>
+      <p class="muted">Khung pháp lý giao dịch cho thuê với tổ chức/doanh nghiệp kinh doanh BĐS.</p>
+      <a class="btn secondary" href="https://chinhphu.vn/?classid=1&docid=209624&pageid=27160&typegroupid=3" target="_blank" rel="noopener">Đọc văn bản</a>
+    </div>
+  </div>
+
+  <!-- 3. Đặt cọc theo BLDS 2015 -->
+  <div class="card">
+    <img src="assets/dat-coc.webp" alt="Đặt cọc theo BLDS 2015" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Đặt cọc: Điều 328 BLDS 2015</h3>
+      <p class="muted">Hiểu đúng về đặt cọc, thời hạn, điều kiện mất/hoàn cọc khi thuê.</p>
+      <div class="row">
+        <a class="btn secondary" href="https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=95942" target="_blank" rel="noopener">BLDS (VBPL)</a>
+        <a class="btn secondary" href="https://thuvienphapluat.vn/banan/tin-tuc/dat-coc-va-chuc-nang-cua-dat-coc-theo-quy-dinh-phap-luat-dan-su-viet-nam-hien-hanh-12480" target="_blank" rel="noopener">Phân tích</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Đăng ký tạm trú -->
+  <div class="card">
+    <img src="assets/tam-tru.webp" alt="Đăng ký tạm trú" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Đăng ký tạm trú khi thuê phòng</h3>
+      <p class="muted">Quy trình nộp trực tiếp/online trên Cổng DVCQG hoặc Bộ Công an.</p>
+      <div class="row">
+        <a class="btn secondary" href="https://dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html?ma_thu_tuc=1.004194" target="_blank" rel="noopener">Hướng dẫn DVCQG</a>
+        <a class="btn secondary" href="https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356" target="_blank" rel="noopener">DVC Bộ CA</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Điện sinh hoạt: biểu giá & lưu ý -->
+  <div class="card">
+    <img src="assets/dien.webp" alt="Giá điện sinh hoạt" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Điện sinh hoạt: kiểm tra giá & hóa đơn</h3>
+      <p class="muted">Xem biểu giá, hỏi chủ trọ hợp đồng đứng tên ai, cách tính bậc thang.</p>
+      <div class="row">
+        <a class="btn secondary" href="https://www.evn.com.vn/d/vi-VN/news/Bieu-gia-ban-le-dien-theo-Quyet-dinh-so-1279QD-BCT-ngay-0952025-cua-Bo-Cong-Thuong-60-28-502668" target="_blank" rel="noopener">Biểu giá EVN</a>
+        <a class="btn secondary" href="https://www.evn.com.vn/d/vi-VN/news/Quy-dinh-moi-ve-co-cau-bieu-gia-ban-le-dien-60-2025-502981" target="_blank" rel="noopener">Cơ cấu mới</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Cảnh giác lừa đảo thuê phòng -->
+  <div class="card">
+    <img src="assets/canh-bao.webp" alt="Cảnh báo lừa đảo" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Cảnh báo lừa đảo đặt cọc online</h3>
+      <p class="muted">Không chuyển cọc khi chưa xem phòng & xác minh chủ sở hữu.</p>
+      <div class="row">
+        <a class="btn secondary" href="https://vtv.vn/xa-hoi/canh-bao-lua-dao-cho-thue-can-ho-20250525202025263.htm" target="_blank" rel="noopener">Xem cảnh báo</a>
+        <a class="btn secondary" href="https://baophapluat.vn/cong-an-neu-8-khuyen-cao-giup-nguoi-dan-phong-tranh-lua-dao-truc-tuyen-post490957.html" target="_blank" rel="noopener">Khuyến cáo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. PCCC nhà trọ -->
+  <div class="card">
+    <img src="assets/pccc.webp" alt="PCCC nhà trọ" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>An toàn PCCC cho nhà trọ</h3>
+      <p class="muted">Kiểm tra lối thoát nạn, bình chữa cháy, chuông báo; ưu tiên phòng có 2 lối thoát.</p>
+      <a class="btn secondary" href="https://cspccc.canhsatpccc.gov.vn/vi/alo-114?id=490" target="_blank" rel="noopener">Hướng dẫn (ALO 114)</a>
+    </div>
+  </div>
+
+  <!-- 8. Checklist xem phòng -->
+  <div class="card">
+    <img src="assets/checklist.webp" alt="Checklist xem phòng" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Checklist khi đi xem phòng</h3>
+      <ul class="small">
+        <li>Ánh sáng, thông gió, ồn, mùi</li>
+        <li>Điện/nước riêng? Chụp công tơ</li>
+        <li>Hợp đồng, cọc, điều khoản trả phòng</li>
+      </ul>
+      <a class="btn secondary" href="search.html">Bắt đầu tìm phòng</a>
+      <a class="btn secondary" href="https://glints.com/vn/blog/kinh-nghiem-thue-phong-tro-cho-sinh-vien/">Xem bài viết</a>
+    </div>
+  </div>
+
+  <!-- 9. Hồ sơ & hợp đồng -->
+  <div class="card">
+    <img src="assets/hop-dong.webp" alt="Hồ sơ & hợp đồng" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Hồ sơ khi ký hợp đồng</h3>
+      <p class="muted">CMND/CCCD, đăng ký tạm trú, biên bản bàn giao; ghi rõ phụ phí & tăng giá.</p>
+      <a class="btn secondary" href="post.html">Mẫu đăng tin</a>
+    </div>
+  </div>
+
+  <!-- 10. Quyền & nghĩa vụ cơ bản -->
+  <div class="card">
+    <img src="assets/quyen-nghia-vu.webp" alt="Quyền và nghĩa vụ" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Quyền & nghĩa vụ khi thuê</h3>
+      <p class="muted">Hai bên tự thỏa thuận nhưng không trái luật; đọc kỹ điều khoản phạt, chấm dứt.</p>
+      <a class="btn secondary" href="https://vanban.chinhphu.vn/?classid=1&docid=209627&pageid=27160&typegroupid=3" target="_blank" rel="noopener">Tham chiếu Luật Nhà ở</a>
+    </div>
+  </div>
+
+  <!-- 11. Điện: thay đổi gần đây -->
+  <div class="card">
+    <img src="assets/tin-dien.webp" alt="Điện: thay đổi" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Điện: điều chỉnh 2025</h3>
+      <p class="muted">Theo QĐ 1279/QĐ-BCT (09/05/2025), biểu giá, bậc thang có cập nhật.</p>
+      <a class="btn secondary" href="https://www.evn.com.vn/d/vi-VN/news/Dieu-chinh-gia-ban-le-dien-binh-quan-tu-ngay-1052025-60-142-502657" target="_blank" rel="noopener">Xem thông tin</a>
+    </div>
+  </div>
+
+  <!-- 12. Mẹo đăng tin hiệu quả -->
+  <div class="card">
+    <img src="assets/meo-dang-tin.webp" alt="Mẹo đăng tin" onerror="this.style.display='none'">
+    <div class="body">
+      <h3>Mẹo đăng tin hiệu quả</h3>
+      <p class="muted">Ảnh rõ ràng, mô tả trung thực, ghi phí phát sinh; cập nhật khi đã cho thuê.</p>
+      <a class="btn secondary" href="post.html">Đăng tin ngay</a>
+      <a class="btn secondary" href="https://phongtro123.com/top-5-mau-tin-dang-cho-thue-phong-tro-hut-nguoi-xem-nhat.html">Đọc ngay</a>
+    </div>
+  </div>
+
+  <!-- 13. Ước tính chi phí hàng tháng -->
+<div class="card">
+  <img src="assets/chi-phi-hang-thang.webp" alt="Ước tính chi phí hàng tháng" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Ước tính chi phí hàng tháng</h3>
+    <p class="muted">Tiền phòng + điện/nước + Internet + gửi xe + rác = tổng ngân sách thực tế.</p>
+    <a class="btn secondary" href="search.html">Xem checklist</a>
+  </div>
+</div>
+
+<!-- 14. Kiểm tra internet/Wi-Fi -->
+<div class="card">
+  <img src="assets/wifi.webp" alt="Kiểm tra internet/Wi-Fi" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Internet/Wi-Fi có ổn không?</h3>
+    <p class="muted">Hỏi gói cước, tốc độ thực tế; kiểm tra cường độ sóng ngay trong phòng.</p>
+    <a class="btn secondary" href="search.html">Cách kiểm tra</a>
+  </div>
+</div>
+
+<!-- 15. Giờ giấc & tiếng ồn -->
+<div class="card">
+  <img src="assets/tieng-on.webp" alt="Giờ giấc & tiếng ồn" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Giờ giấc & tiếng ồn khu trọ</h3>
+    <p class="muted">Trọ có giới nghiêm? Hàng xóm ồn ào? Kiểm tra khung giờ cao điểm.</p>
+    <a class="btn secondary" href="search.html">Mẹo khảo sát</a>
+  </div>
+</div>
+
+<!-- 16. Hướng nắng & thông gió -->
+<div class="card">
+  <img src="assets/huong-nang.webp" alt="Hướng nắng & thông gió" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Hướng nắng & thông gió</h3>
+    <p class="muted">Phòng hướng Tây dễ nóng; ưu tiên có cửa sổ thông gió chéo.</p>
+    <a class="btn secondary" href="search.html">Kinh nghiệm chọn</a>
+  </div>
+</div>
+
+<!-- 17. Phòng chống ngập & mưa tạt -->
+<div class="card">
+  <img src="assets/chong-ngap.webp" alt="Phòng chống ngập & mưa tạt" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Ngập & mưa tạt</h3>
+    <p class="muted">Hỏi lịch sử ngập, nhìn chân tường/ban công xem dấu ố nước.</p>
+    <a class="btn secondary" href="search.html">Điểm cần xem</a>
+  </div>
+</div>
+
+<!-- 18. An ninh & thoát hiểm -->
+<div class="card">
+  <img src="assets/an-ninh.webp" alt="An ninh & thoát hiểm" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>An ninh & lối thoát hiểm</h3>
+    <p class="muted">Cửa khoá chắc? Camera? Có ít nhất 2 lối thoát hiểm?</p>
+    <a class="btn secondary" href="search.html">Checklist an toàn</a>
+  </div>
+</div>
+
+<!-- 19. Chỗ để xe & phí -->
+<div class="card">
+  <img src="assets/hinhtro1.jpg" alt="Chỗ để xe & phí" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Chỗ để xe & chi phí</h3>
+    <p class="muted">Có hầm/nhà xe? Giữ xe 24/7? Phí theo tháng hay theo lượt?</p>
+    <a class="btn secondary" href="search.html">Hỏi gì khi xem</a>
+  </div>
+</div>
+
+<!-- 20. Nội thất đi kèm -->
+<div class="card">
+  <img src="assets/noi-that.webp" alt="Nội thất đi kèm" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Nội thất đi kèm & tình trạng</h3>
+    <p class="muted">Giường, tủ, bàn, máy lạnh… chụp ảnh hiện trạng trước khi nhận.</p>
+    <a class="btn secondary" href="post.html">Dùng mẫu bàn giao</a>
+  </div>
+</div>
+
+<!-- 21. Thiết bị điện nước & công tơ -->
+<div class="card">
+  <img src="assets/dien-nuoc.webp" alt="Thiết bị điện nước & công tơ" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Thiết bị điện nước & công tơ riêng</h3>
+    <p class="muted">Test vòi, xả, bồn cầu; ghi chỉ số công tơ khi bàn giao.</p>
+    <a class="btn secondary" href="post.html">Mẫu biên bản</a>
+  </div>
+</div>
+
+<!-- 22. Phí phát sinh -->
+<div class="card">
+  <img src="assets/phi-phat-sinh.webp" alt="Phí phát sinh" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Phí phát sinh thường gặp</h3>
+    <p class="muted">Rác, vệ sinh chung, thang máy, nước RO… ghi rõ trong hợp đồng.</p>
+    <a class="btn secondary" href="post.html">Mục cần ghi</a>
+  </div>
+</div>
+
+<!-- 23. Vật nuôi & quy định -->
+<div class="card">
+  <img src="assets/vat-nuoi.webp" alt="Vật nuôi & quy định" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Vật nuôi & quy định toà nhà</h3>
+    <p class="muted">Cho nuôi không? Cọc thêm? Quy định vệ sinh & tiếng ồn.</p>
+    <a class="btn secondary" href="search.html">Lưu ý khi hỏi</a>
+  </div>
+</div>
+
+<!-- 24. Vệ sinh chung & rác thải -->
+<div class="card">
+  <img src="assets/ve-sinh.webp" alt="Vệ sinh chung & rác thải" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Vệ sinh chung & rác thải</h3>
+    <p class="muted">Giờ đổ rác? Thu gom hằng ngày? Ai dọn khu bếp/hành lang?</p>
+    <a class="btn secondary" href="search.html">Danh sách kiểm</a>
+  </div>
+</div>
+
+<!-- 25. Khu bếp & chỗ phơi -->
+<div class="card">
+  <img src="assets/bep-phoi.webp" alt="Khu bếp & chỗ phơi đồ" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Khu bếp & chỗ phơi đồ</h3>
+    <p class="muted">Bếp dùng chung? Ống hút mùi? Chỗ phơi có mái che?</p>
+    <a class="btn secondary" href="search.html">Điểm cần xem</a>
+  </div>
+</div>
+
+<!-- 26. Ẩm mốc & côn trùng -->
+<div class="card">
+  <img src="assets/am-moc.webp" alt="Ẩm mốc & côn trùng" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Ẩm mốc & côn trùng</h3>
+    <p class="muted">Kiểm tra góc tường, trần nhà, gầm giường; hỏi lịch phun diệt.</p>
+    <a class="btn secondary" href="search.html">Cách nhận biết</a>
+  </div>
+</div>
+
+<!-- 27. Mẹo thương lượng giá -->
+<div class="card">
+  <img src="assets/thuong-luong.webp" alt="Mẹo thương lượng giá" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Mẹo thương lượng giá thuê</h3>
+    <p class="muted">Trả theo quý/năm, nhận phòng sớm, tự bảo trì nhỏ để được giảm.</p>
+    <a class="btn secondary" href="search.html">Gợi ý áp dụng</a>
+  </div>
+</div>
+
+<!-- 28. Mẫu biên bản bàn giao -->
+<div class="card">
+  <img src="assets/ban-giao.webp" alt="Mẫu biên bản bàn giao" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Mẫu biên bản bàn giao</h3>
+    <p class="muted">Ghi rõ thiết bị, tình trạng, chỉ số công tơ, chìa khoá bàn giao.</p>
+    <a class="btn secondary" href="post.html">Dùng mẫu</a>
+  </div>
+</div>
+
+<!-- 29. Nhắc việc trước khi ký -->
+<div class="card">
+  <img src="assets/nhac-viec.webp" alt="Nhắc việc trước khi ký" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Nhắc việc trước khi ký hợp đồng</h3>
+    <p class="muted">Đọc kỹ phụ lục, phí phạt; chụp hợp đồng để lưu bằng chứng.</p>
+    <a class="btn secondary" href="post.html">Mục cần có</a>
+  </div>
+</div>
+
+<!-- 30. Checklist dọn vào ở -->
+<div class="card">
+  <img src="assets/don-nha.webp" alt="Checklist dọn vào ở" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Checklist dọn vào ở</h3>
+    <p class="muted">Ổ cắm, đèn, vòi nước; mua ổn áp/quạt, lắp rèm, dán khe cửa.</p>
+    <a class="btn secondary" href="search.html">Xem danh sách</a>
+  </div>
+</div>
+
+<!-- 31. Tìm bạn ở ghép an toàn -->
+<div class="card">
+  <img src="assets/o-ghep.webp" alt="Tìm bạn ở ghép an toàn" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Tìm bạn ở ghép an toàn</h3>
+    <p class="muted">Thống nhất giờ giấc, chia tiền, quy tắc vệ sinh & khách tới chơi.</p>
+    <a class="btn secondary" href="search.html">Mẫu thoả thuận</a>
+  </div>
+</div>
+
+<!-- 32. Mẹo chụp ảnh đăng tin -->
+<div class="card">
+  <img src="assets/chup-anh.webp" alt="Mẹo chụp ảnh đăng tin" onerror="this.style.display='none'">
+  <div class="body">
+    <h3>Mẹo chụp ảnh đăng tin đẹp</h3>
+    <p class="muted">Sáng tự nhiên, quét dọn gọn gàng, chụp nhiều góc trước–sau khi dọn.</p>
+    <a class="btn secondary" href="post.html">Đăng tin ngay</a>
+  </div>
+</div>
+
+</div>
+
+
+    <p class="footer small">© 2025 — Bản demo học tập. Mọi dữ liệu chỉ lưu trên máy của bạn.</p>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+  
+</body>
+</html>
